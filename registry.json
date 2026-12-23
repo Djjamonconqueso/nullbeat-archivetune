@@ -1,0 +1,43 @@
+{
+  "name": "NullBeat ArchiveTune Module",
+  "version": 1,
+  "updated_at": "2026-12-23T00:00:00Z",
+  "modules": [
+    {
+      "id": "com.nullbeat.archivetune",
+      "name": "NullBeat",
+      "display_name": "NullBeat",
+      "version": "1.0.0",
+      "author": "Unofficial ArchiveTune port (NullBeat by TheVolecitor)",
+      "description": "Plays songs through NullBeat's Tidal search and TorBox cache using your own TorBox API key. Supports up to Hi-Res FLAC, CD-quality FLAC, AAC 320/96 kbps, and optional Dolby Atmos. Unofficial ArchiveTune port of the NullBeat addon, not affiliated with NullBeat or TorBox.",
+      "download": "https://raw.githubusercontent.com/Djjamonconqueso/nullbeat-archivetune/main/dist/nullbeat.arch",
+      "download_url": "https://raw.githubusercontent.com/Djjamonconqueso/nullbeat-archivetune/main/dist/nullbeat.arch",
+      "sha256": "8147f8658d901b9dce15ef4049613b1bb19bf020bb32352133dea89f3e6b5a4d",
+      "icon_url": "https://raw.githubusercontent.com/Djjamonconqueso/nullbeat-archivetune/main/extension/nullbeat/icon.png",
+      "type": "MODULE",
+      "category": "download",
+      "tags": [
+        "nullbeat",
+        "torbox",
+        "debrid",
+        "lossless",
+        "hi-res",
+        "flac",
+        "aac",
+        "atmos"
+      ],
+      "labels": [
+        "FLAC",
+        "Hi-Res",
+        "Dolby Atmos",
+        "TorBox",
+        "Debrid"
+      ],
+      "capabilities": [
+        "searchTracks",
+        "getTrackStreamUrl"
+      ],
+      "updated_at": "2026-12-23T00:00:00Z"
+    }
+  ]
+}

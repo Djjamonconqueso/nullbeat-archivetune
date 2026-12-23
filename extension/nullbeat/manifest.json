@@ -1,0 +1,71 @@
+{
+  "format": "archivetune.module",
+  "formatVersion": 1,
+  "apiVersion": 1,
+  "entry": "provider.js",
+  "module": {
+    "id": "com.nullbeat.archivetune",
+    "name": "NullBeat",
+    "displayName": "NullBeat",
+    "icon": "icon.png",
+    "version": "1.0.0",
+    "author": "Unofficial ArchiveTune port (NullBeat by TheVolecitor)",
+    "description": "Plays songs through NullBeat's Tidal search and TorBox cache using your own TorBox API key. Supports up to Hi-Res FLAC, CD-quality FLAC, AAC 320/96 kbps, and optional Dolby Atmos. This is an unofficial ArchiveTune port of the NullBeat 8SPINE/BeatBoss addon and is not affiliated with NullBeat or TorBox. Tracks must be available through NullBeat and your TorBox account.",
+    "homepage": "https://nullbeat.thevolecitor.qzz.io/",
+    "license": "MIT",
+    "type": ["audio_provider"],
+    "requiredRuntimeFeatures": ["fetch@1", "settings@1", "streamResolution@1", "qualityOptions@1"],
+    "labels": ["FLAC", "Hi-Res", "Dolby Atmos", "TorBox", "Debrid"],
+    "capabilities": ["searchTracks", "getTrackStreamUrl"],
+    "settings": {
+      "torboxKey": {
+        "type": "password",
+        "label": "TorBox API key or NullBeat link",
+        "description": "TorBox API key (UUID) from torbox.app/settings, or the manifest/8spine link generated at nullbeat.thevolecitor.qzz.io. The key is read locally and stored encrypted on this device.",
+        "defaultValue": null,
+        "required": true,
+        "secret": true
+      },
+      "atmos": {
+        "type": "boolean",
+        "label": "Dolby Atmos",
+        "description": "Request Dolby Atmos spatial audio when the track has an Atmos master. NullBeat falls back to the selected quality otherwise.",
+        "defaultValue": false
+      }
+    },
+    "qualityLabel": "Audio quality",
+    "defaultQuality": "MAX",
+    "qualityOptions": [
+      {
+        "id": "MAX",
+        "label": "Max · Best available (auto)",
+        "description": "Tries Hi-Res FLAC first, then CD FLAC, AAC 320, and AAC 96 depending on what NullBeat can resolve.",
+        "kind": "lossless"
+      },
+      {
+        "id": "HIRES",
+        "label": "Hi-Res FLAC · up to 24-bit/192 kHz",
+        "description": "Requests Hi-Res lossless and falls back to CD quality, then AAC when unavailable.",
+        "kind": "lossless"
+      },
+      {
+        "id": "LOSSLESS",
+        "label": "CD · FLAC 16-bit/44.1 kHz",
+        "description": "Requests CD-quality FLAC and falls back to AAC when unavailable.",
+        "kind": "lossless"
+      },
+      {
+        "id": "HIGH",
+        "label": "High · AAC 320 kbps",
+        "description": "Requests AAC at 320 kbps, falling back to 96 kbps.",
+        "kind": "lossy"
+      },
+      {
+        "id": "LOW",
+        "label": "Data saver · AAC 96 kbps",
+        "description": "Requests AAC at 96 kbps to reduce data usage.",
+        "kind": "lossy"
+      }
+    ]
+  }
+}
