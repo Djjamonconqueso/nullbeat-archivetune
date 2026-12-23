@@ -1,116 +1,116 @@
-# NullBeat para ArchiveTune
+# NullBeat for ArchiveTune
 
-Puerto no oficial de [NullBeat](https://nullbeat.thevolecitor.qzz.io/docs) (addon de BeatBoss/8SPINE) al formato de módulos nativos de [ArchiveTune](https://github.com/rukamori/ArchiveTune). El módulo busca tracks con el catálogo de Tidal que expone NullBeat y resuelve cada stream con tu propia clave de TorBox a través de `https://nullbeat.thevolecitor.qzz.io`.
+Unofficial port of [NullBeat](https://nullbeat.thevolecitor.qzz.io/docs) (a BeatBoss/8SPINE addon) to the native [ArchiveTune](https://github.com/rukamori/ArchiveTune) module format. The module searches tracks through the Tidal catalog exposed by NullBeat and resolves each stream with your own TorBox API key via `https://nullbeat.thevolecitor.qzz.io`.
 
-No está afiliado a NullBeat, TorBox ni ArchiveTune.
+Not affiliated with NullBeat, TorBox or ArchiveTune.
 
-## Opción rápida: instalar desde GitHub con un enlace
+## Quick install from GitHub with a link
 
-Repositorio: <https://github.com/Djjamonconqueso/nullbeat-archivetune>
+Repository: <https://github.com/Djjamonconqueso/nullbeat-archivetune>
 
-En ArchiveTune, **Settings → Modules → Añadir**:
+In ArchiveTune, open **Settings → Modules → Add**:
 
-- **Add module URL** (instalación directa del paquete):
+- **Add module URL** (installs the package directly):
   ```text
   https://raw.githubusercontent.com/Djjamonconqueso/nullbeat-archivetune/main/dist/nullbeat.arch
   ```
-- **Add catalog URL** (catálogo con el módulo y su checksum):
+- **Add catalog URL** (catalog with the module and its checksum):
   ```text
   https://raw.githubusercontent.com/Djjamonconqueso/nullbeat-archivetune/main/registry.json
   ```
-  También se puede pegar la URL del repositorio `https://github.com/Djjamonconqueso/nullbeat-archivetune` como catálogo; ArchiveTune lee `registry.json` de la rama principal. Después instala **NullBeat** desde el catálogo.
+  You can also paste the repository URL `https://github.com/Djjamonconqueso/nullbeat-archivetune` as a catalog; ArchiveTune reads `registry.json` from the default branch. Then install **NullBeat** from the catalog.
 
-Tras instalarlo, configura tu clave de TorBox o enlace de NullBeat como se explica en la Opción A. El paquete publicado no contiene credenciales.
+After installing, configure your TorBox key or NullBeat link as described in Option A. The published package contains no credentials.
 
-## Contenido del proyecto
+## Project contents
 
-| Ruta | Qué es |
+| Path | What it is |
 | --- | --- |
-| `dist/nullbeat.arch` | Paquete estándar listo para importar en ArchiveTune. **No contiene claves.** |
-| `extension/nullbeat/` | Código fuente del módulo: `manifest.json`, `provider.js`, `icon.png`. |
-| `convert_nullbeat.py` | Convertidor de un enlace/token/`nullbeat.8spine.js` de NullBeat a un `.arch` personal con el token incrustado. |
-| `scripts/package_module.py` | Empaquetador oficial de ArchiveTune Modules (GPL-3.0, sin modificar). |
-| `test/` | Pruebas automatizadas del provider y del convertidor. |
-| `dist/nullbeat-personal.arch` | Se crea al usar el convertidor. **Contiene tu clave: no lo compartas.** |
+| `dist/nullbeat.arch` | Standard package ready to import into ArchiveTune. **Contains no keys.** |
+| `extension/nullbeat/` | Module source: `manifest.json`, `provider.js`, `icon.png`. |
+| `convert_nullbeat.py` | Converts a NullBeat link/token/`nullbeat.8spine.js` into a personal `.arch` with the token embedded. |
+| `scripts/package_module.py` | Official ArchiveTune Modules packager (GPL-3.0, unmodified). |
+| `test/` | Automated tests for the provider, the converter and the catalog. |
+| `dist/nullbeat-personal.arch` | Created when you run the converter. **Contains your key: do not share it.** |
 
-## Opción A (recomendada): importar `dist/nullbeat.arch` y poner tus datos en Ajustes
+## Option A (recommended): import `dist/nullbeat.arch` and enter your credentials in Settings
 
-1. Consigue tu clave API de TorBox (UUID) en `https://torbox.app/settings`, o genera un enlace de NullBeat en `https://nullbeat.thevolecitor.qzz.io/`. El enlace tiene la forma `https://nullbeat.thevolecitor.qzz.io/<token>/manifest.json` (también sirve `.../<token>/nullbeat.8spine.js`).
-2. Copia `dist/nullbeat.arch` al dispositivo.
-3. En ArchiveTune: **Settings → Modules → botón de añadir → Import file** (Ajustes → Módulos → Añadir → Importar archivo). Revisa la información e instala.
-4. Abre la configuración del módulo NullBeat:
-   - **TorBox API key or NullBeat link**: pega tu clave UUID de TorBox **o** el enlace de NullBeat. Si pegas el enlace, el módulo extrae la clave del token. El campo es de tipo contraseña y se guarda con el almacenamiento cifrado de ArchiveTune.
-   - **Audio quality**: `MAX` (recomendado; NullBeat elige la mejor calidad disponible), `HIRES` (FLAC Hi-Res), `LOSSLESS` (FLAC CD 16/44.1), `HIGH` (AAC 320 kbps), `LOW` (AAC 96 kbps).
-   - **Dolby Atmos**: actívalo solo si quieres pedir Atmos cuando el track tenga máster Atmos. Si no existe, NullBeat responde con la calidad seleccionada.
-5. Guarda, activa el módulo y activa el interruptor general **Modules** (ArchiveTune prueba los módulos activados en orden antes de YouTube).
-6. Busca una canción y reprodúcela. Si quieres comprobar el estado, usa la comprobación de diagnóstico del módulo en la misma pantalla.
+1. Get your TorBox API key (UUID) from `https://torbox.app/settings`, or generate a NullBeat link at `https://nullbeat.thevolecitor.qzz.io/`. The link looks like `https://nullbeat.thevolecitor.qzz.io/<token>/manifest.json` (`.../<token>/nullbeat.8spine.js` also works).
+2. Copy `dist/nullbeat.arch` to your device, or install it directly with **Add module URL** above.
+3. In ArchiveTune: **Settings → Modules → Add → Import file** (or **Add module URL**). Review the details and install.
+4. Open the NullBeat module settings:
+   - **TorBox API key or NullBeat link**: paste your TorBox UUID key **or** your NullBeat link. If you paste the link, the module extracts the key from the token. The field is a password field and is stored using ArchiveTune's encrypted storage.
+   - **Audio quality**: `MAX` (recommended; NullBeat picks the best available quality), `HIRES` (Hi-Res FLAC), `LOSSLESS` (CD FLAC 16/44.1), `HIGH` (AAC 320 kbps), `LOW` (AAC 96 kbps).
+   - **Dolby Atmos**: turn it on only if you want to request Atmos when the track has an Atmos master. If it does not, NullBeat falls back to the selected quality.
+5. Save, enable the module, and turn on the global **Use modules** toggle (ArchiveTune tries enabled providers in order before falling back to YouTube).
+6. Search for a song and play it. You can check the module state with **Check module** on the same screen.
 
-La configuración de calidad/Atmos en el módulo manda sobre la que estuviera dentro del enlace pegado; el enlace solo aporta la clave (y el host oficial de NullBeat).
+The module's quality and Atmos settings take precedence over whatever was inside the pasted link; the link only supplies the key (and the official NullBeat host).
 
-## Opción B: generar un paquete personal con el convertidor
+## Option B: generate a personal package with the converter
 
-El convertidor acepta:
+The converter accepts any of the following:
 
-- La URL del manifest generado por NullBeat.
-- La URL del `nullbeat.8spine.js` generado por NullBeat.
-- El archivo `nullbeat.8spine.js` descargado.
-- El token base64url que aparece en esas URLs.
-- Una clave UUID de TorBox (se combina con `-q`, por defecto `MAX`).
+- The manifest URL generated by NullBeat.
+- The `nullbeat.8spine.js` URL generated by NullBeat.
+- A downloaded `nullbeat.8spine.js` file.
+- The base64url token found in those URLs.
+- A TorBox UUID key (combined with `-q`, default `MAX`).
 
 ```bash
 python3 convert_nullbeat.py "https://nullbeat.thevolecitor.qzz.io/<token>/manifest.json"
-# o
+# or
 python3 convert_nullbeat.py ./nullbeat.8spine.js
-# o
-python3 convert_nullbeat.py <tu-uuid-de-torbox> -q HIRES --atmos
-# opciones: -o archivo.arch, -q MAX|HIRES|LOSSLESS|HIGH|LOW, --atmos, --no-atmos
+# or
+python3 convert_nullbeat.py <your-torbox-uuid> -q HIRES --atmos
+# options: -o file.arch, -q MAX|HIRES|LOSSLESS|HIGH|LOW, --atmos, --no-atmos
 ```
 
-Por defecto crea `dist/nullbeat-personal.arch`. El paquete lleva el token incrustado y preselecciona la calidad y Atmos del token, así que funciona al importarlo sin escribir nada más:
+By default it creates `dist/nullbeat-personal.arch`. The package embeds the token and preselects the token's quality and Atmos flag, so it works as soon as you import it, with no extra configuration:
 
-1. Importa `dist/nullbeat-personal.arch` con **Settings → Modules → Add → Import file**.
-2. Actívalo y activa **Modules**.
-3. El campo de clave queda como opcional: si algún día pegas otra clave o enlace, se usa en lugar del token incluido.
+1. Import `dist/nullbeat-personal.arch` via **Settings → Modules → Add → Import file**.
+2. Enable the module and the **Use modules** toggle.
+3. The key field becomes optional: if you ever enter another key or link, it overrides the embedded token.
 
-> **Aviso de seguridad:** `nullbeat-personal.arch` contiene tu token, que se decodifica trivialmente y equivale a tu clave de TorBox. No lo compartas, no lo publiques y no lo subas a repositorios públicos. El paquete estándar `dist/nullbeat.arch` sí se puede compartir porque no incluye credenciales.
+> **Security notice:** `nullbeat-personal.arch` contains your token, which is trivially decoded and is equivalent to your TorBox API key. Do not share it, publish it, or commit it to public repositories. The standard `dist/nullbeat.arch` package is safe to share because it contains no credentials.
 
-## Cómo funciona internamente
+## How it works internally
 
-- El token se construye igual que en el generador de NullBeat: base64url sin `=` de `<claveTorBox>|||<calidad>` o `<claveTorBox>|||<calidad>|||atmos`.
-- Búsqueda: `GET https://nullbeat.thevolecitor.qzz.io/<token>/search?q=<consulta>&limit=<n>&type=track`. Se mapean `tracks[]` (`id`, `title`, `artist`, `album`, `duration`, `isrc`) al resultado de `searchTracks` de ArchiveTune. El artista se conserva tal cual (sin partir por comas) para no romper nombres como “Tyler, The Creator”. Se descartan pistas con título/artista vacío o literalmente `Unknown`.
-- Stream: `GET https://nullbeat.thevolecitor.qzz.io/<token>/stream/<id>?quality=<calidad>&atmos=<true|false>`. La respuesta JSON de NullBeat (`url`, `format`, `quality`, `codec`, `container`, `sampleRate`, `isrc`, `expiresAt`) se convierte al objeto de `getTrackStreamUrl` de ArchiveTune:
+- The token is built exactly like NullBeat's generator: unpadded base64url of `<torboxKey>|||<quality>` or `<torboxKey>|||<quality>|||atmos`.
+- Search: `GET https://nullbeat.thevolecitor.qzz.io/<token>/search?q=<query>&limit=<n>&type=track`. `tracks[]` (`id`, `title`, `artist`, `album`, `duration`, `isrc`) is mapped to ArchiveTune's `searchTracks` result. The artist name is kept intact (not split on commas) so names like "Tyler, The Creator" do not break. Tracks with an empty title/artist or literally `Unknown` are dropped.
+- Stream: `GET https://nullbeat.thevolecitor.qzz.io/<token>/stream/<id>?quality=<quality>&atmos=<true|false>`. NullBeat's JSON response (`url`, `format`, `quality`, `codec`, `container`, `sampleRate`, `isrc`, `expiresAt`) is converted to ArchiveTune's `getTrackStreamUrl` object:
   - FLAC → `audio/flac`, codec `flac`.
-  - AAC/M4A → `audio/mp4`, codec `mp4a.40.2`; bitrate según la etiqueta devuelta (`320kbps` → 320000, `96kbps` → 96000).
+  - AAC/M4A → `audio/mp4`, codec `mp4a.40.2`; bitrate follows the returned label (`320kbps` → 320000, `96kbps` → 96000).
   - Atmos (`Dolby Atmos` / `eac3_joc`) → `audio/mp4`, codec `ec-3`, 48 kHz.
-- En la URL se usa `quality` del ajuste de calidad de ArchiveTune (el runtime lo pasa como segundo argumento de `getTrackStreamUrl` y también en `context.settings.quality`).
-- Errores HTTP 400/401/403 de NullBeat (clave inválida, formato inválido, acceso restringido) se lanzan con código `VERIFY_REQUIRED`, que ArchiveTune muestra como error de configuración. Los 429 u otros errores se lanzan como error de ejecución con el mensaje de NullBeat.
+- The stream URL uses the `quality` setting from ArchiveTune (the runtime passes it as the second argument to `getTrackStreamUrl` and also in `context.settings.quality`).
+- NullBeat HTTP 400/401/403 errors (invalid key, invalid format, restricted access) are thrown with code `VERIFY_REQUIRED`, which ArchiveTune surfaces as a configuration error. 429 and other errors are thrown as execution errors with NullBeat's message.
 
-## Limitaciones y avisos
+## Limitations and notes
 
-- **Hace falta una clave de TorBox válida y aceptada por NullBeat.** Sin ella la búsqueda puede funcionar, pero `/stream` responde 401 (`Invalid Torbox API Key`) o 403.
-- **Timeout en tracks no cacheados:** NullBeat advierte que el primer caché puede tardar 15–20 s. ArchiveTune limita cada petición del módulo (lectura ~15 s, total ~20 s), así que el primer intento de un track no cacheado puede fallar por tiempo agotado. Si ocurre, espera unos 20 s y vuelve a reproducir el mismo track (ya cacheado en TorBox). Según el sitio de NullBeat, la suscripción Plus inicia los tracks no cacheados al instante. Este límite es del runtime de ArchiveTune y no se puede evitar desde el provider.
-- Solo se implementan `searchTracks` y `getTrackStreamUrl` (búsqueda de canciones y reproducción). No hay álbumes, artistas, playlists, letras, descargas ni canvas.
-- La búsqueda pasa por NullBeat, que a su vez consulta Tidal; la disponibilidad y las calidades reales dependen de NullBeat, TorBox y tu cuenta.
-- El campo de calidad `LOW` (AAC 96 kbps) está incluido porque NullBeat lo admite, aunque el generador web solo muestra cuatro opciones.
-- **Verificación realizada:** el paquete pasa el validador oficial de ArchiveTune; las pruebas unitarias cubren tokens, búsqueda, mapeo de streams/errores y el convertidor; se probó la búsqueda real contra NullBeat con una clave UUID ficticia y se comprobó que el stream devuelve el error de configuración esperado. No se pudo probar la reproducción real de audio ni la importación en un dispositivo Android/ArchiveTune desde este entorno, ni resolver un stream real porque hace falta una clave TorBox válida.
+- **You need a valid TorBox API key that NullBeat accepts.** Without one, search may still work, but `/stream` returns 401 (`Invalid Torbox API Key`) or 403.
+- **Uncached track timeouts:** NullBeat warns that the first cache can take 15–20 seconds. ArchiveTune limits each module request (roughly 15 s read timeout, 20 s total timeout), so the first attempt on an uncached track may time out. If that happens, wait about 20 seconds and play the same track again (it is now cached in TorBox). According to the NullBeat website, the Plus subscription starts uncached tracks instantly. This limit is part of the ArchiveTune runtime and cannot be avoided from the provider.
+- Only `searchTracks` and `getTrackStreamUrl` are implemented (song search and playback). Albums, artists, playlists, lyrics, downloads and canvas are not supported.
+- Search goes through NullBeat, which in turn queries Tidal; availability and actual qualities depend on NullBeat, TorBox and your account.
+- The `LOW` quality option (AAC 96 kbps) is included because NullBeat supports it, even though the website generator only shows four options.
+- **Verification performed:** the package passes ArchiveTune's official validator; unit tests cover tokens, search, stream/error mapping, the converter and the catalog checksum; real search against NullBeat was tested with a dummy UUID key and the stream endpoint was confirmed to return the expected configuration error. Actual audio playback, importing on an Android/ArchiveTune device, and resolving a real stream (which requires a valid TorBox key) could not be tested from this environment.
 
-## Reconstruir y probar
+## Rebuild and test
 
 ```bash
-# Validar el manifiesto y el paquete
+# Validate the manifest and package
 python3 scripts/package_module.py extension/nullbeat --check
 
-# Regenerar el paquete estándar
+# Rebuild the standard package
 python3 scripts/package_module.py extension/nullbeat dist/nullbeat.arch
 
-# Inspeccionar el .arch generado
+# Inspect the generated .arch
 python3 scripts/package_module.py --inspect dist/nullbeat.arch
 
-# Pruebas (provider + convertidor)
+# Tests (provider + converter + catalog)
 node --test test/
 
-# Prueba en vivo contra NullBeat (búsqueda con clave ficticia y error 401 esperado en /stream)
+# Live check against NullBeat (search with a dummy key and the expected 401 on /stream)
 NULLBEAT_LIVE=1 node --test --test-name-pattern="live NullBeat" test/provider.test.js
 ```
 
-Las pruebas del provider usan un `fetch` simulado; la prueba en vivo solo necesita conexión a Internet y no requiere clave real.
+If you rebuild `dist/nullbeat.arch`, update the `sha256` field in `registry.json` (the test suite checks that it matches). Provider tests use a mocked `fetch`; the live test only needs an Internet connection and no real key.
